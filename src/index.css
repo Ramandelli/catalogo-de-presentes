@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 30 50% 98%;
+    --foreground: 340 20% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 340 20% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 340 20% 20%;
+
+    --primary: 330 70% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 330 30% 92%;
+    --secondary-foreground: 340 20% 25%;
+
+    --muted: 330 20% 94%;
+    --muted-foreground: 340 10% 45%;
+
+    --accent: 330 50% 90%;
+    --accent-foreground: 340 20% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 330 20% 88%;
+    --input: 330 20% 88%;
+    --ring: 330 70% 65%;
+
+    --radius: 0.75rem;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 340 20% 10%;
+    --foreground: 330 20% 95%;
+
+    --card: 340 20% 12%;
+    --card-foreground: 330 20% 95%;
+
+    --popover: 340 20% 12%;
+    --popover-foreground: 330 20% 95%;
+
+    --primary: 330 70% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 340 20% 18%;
+    --secondary-foreground: 330 20% 90%;
+
+    --muted: 340 20% 18%;
+    --muted-foreground: 330 15% 60%;
+
+    --accent: 340 20% 18%;
+    --accent-foreground: 330 20% 90%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 142 70% 35%;
+    --success-foreground: 0 0% 100%;
+
+    --info: 217 70% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 340 20% 20%;
+    --input: 340 20% 20%;
+    --ring: 330 70% 65%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
+
+@layer components {
+  .card-gift {
+    @apply bg-card rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-border/50;
+  }
+
+  .card-gift:hover {
+    @apply -translate-y-1;
+  }
+
+  .btn-available {
+    @apply bg-info text-info-foreground hover:bg-info/90;
+  }
+
+  .btn-reserved {
+    @apply bg-destructive text-destructive-foreground cursor-not-allowed opacity-80;
+  }
+
+  .btn-unavailable {
+    @apply bg-success text-success-foreground cursor-not-allowed opacity-80;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  }
+
+  .modal-content {
+    @apply bg-card rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto animate-scale-in;
+  }
+
+  .admin-sidebar {
+    @apply bg-card border-r border-border min-h-screen w-64 p-6;
+  }
+
+  .admin-content {
+    @apply flex-1 p-8 bg-background;
+  }
+
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-pending {
+    @apply bg-warning/20 text-warning;
+  }
+
+  .status-approved {
+    @apply bg-success/20 text-success;
+  }
+
+  .status-rejected {
+    @apply bg-destructive/20 text-destructive;
+  }
+
+  .timer-display {
+    @apply text-2xl font-bold font-display text-primary animate-pulse;
+  }
+
+  .gradient-header {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(330, 60%, 75%) 100%);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring transition-all;
+  }
+
+  .file-upload {
+    @apply border-2 border-dashed border-primary/50 rounded-xl p-6 text-center cursor-pointer hover:border-primary hover:bg-primary/5 transition-all;
+  }
+}
